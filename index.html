@@ -96,9 +96,11 @@
 <div id="game-area"></div>
 
 <script>
-    if (window.Telegram && window.Telegram.WebApp) {
-        window.Telegram.WebApp.expand();
-    }
+    try {
+        if (window.Telegram && window.Telegram.WebApp) {
+            window.Telegram.WebApp.expand();
+        }
+    } catch (e) {}
 
     const KASALLIKLAR = [
         {
@@ -121,7 +123,7 @@
             togri_dori: "Omeprazol va Almagel",
             dorilar: ["Aspirin", "Omeprazol va Almagel", "Analgin"],
             izoh: "Oshqozon shilliq qavatini himoya qilish va kislotalikni kamaytirish kerak."
- },
+        },
         {
             nomi: "Oziq-ovqatdan zaharlanish",
             alomatlar: "Qorinda sanchiq, ich ketishi, qusish va holsizlik",
@@ -228,4 +230,4 @@
 </script>
 
 </body>
-</html>                   
+</html>
