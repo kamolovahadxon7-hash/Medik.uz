@@ -1,129 +1,113 @@
-        {
-            nomi: "Gipertoniya",
-            alomatlar: "Ensa qismida og'riq, bosh aylanishi, qon bosimi: 160/100",
-            togri_dori: "Kaptopril (bosim tushiruvchi)",
-            dorilar: ["Kofein", "Kaptopril (bosim tushiruvchi)", "Mezim forte"],
-            izoh: "Yuqori qon bosimini zudlik bilan me'yorga keltirish kerak."
-        },
-        {
-            nomi: "Angina",
-            alomatlar: "Tomoqda kuchli og'riq, yuqori isitma (39°C), bodom bezlari shishgan",
-            togri_dori: "Antibiotik va tomoq chayish",
-            dorilar: ["Antibiotik va tomoq chayish", "Faollashtirilgan ko'mir", "Ko'z tomchisi"],
-            izoh: "Yiringli angina bakterial kasallik bo'lib, antibiotik talab qiladi."
-        }
-    ];
+{
+            nomi: "Gipertoniya",
+            alomatlar: "Ensa qismida og'riq, bosh aylanishi, qon bosimi: 160/100",
+            togri_dori: "Kaptopril (bosim tushiruvchi)",
+            dorilar: ["Kofein", "Kaptopril (bosim tushiruvchi)", "Mezim forte"],
+            izoh: "Yuqori qon bosimini zudlik bilan me'yorga keltirish kerak."
+        },
+        {
+            nomi: "Angina",
+            alomatlar: "Tomoqda kuchli og'riq, yuqori isitma (39°C), bodom bezlari shishgan",
+            togri_dori: "Antibiotik va tomoq chayish",
+            dorilar: ["Antibiotik va tomoq chayish", "Faollashtirilgan ko'mir", "Ko'z tomchisi"],
+            izoh: "Yiringli angina bakterial kasallik bo'lib, antibiotik talab qiladi."
+        }
+    ];
 
-    const BEMORLAR = ["Aliyev Vali", "Karimova Malika", "Toshmatov Sardor", "Rahimova Zilola", "Umarov Jasur"];
+    const BEMORLAR = ["Aliyev Vali", "Karimova Malika", "Toshmatov Sardor", "Rahimova Zilola", "Umarov Jasur"];
 
-    let score = 0;
-    let rep = 100;
-    let currentDisease = null;
+    let score = 0;
+    let rep = 100;
+    let currentDisease = null;
 
-    function updateStats() {
-        document.getElementById("score").innerText = score;
-        document.getElementById("rep").innerText = rep;
-    }
+    function updateStats() {
+        document.getElementById("score").innerText = score;
+        document.getElementById("rep").innerText = rep;
+    }
 
-    function nextPatient() {
-        if (rep <= 0) {
-            document.getElementById("game-area").innerHTML =
-                <div class="result-box error">🏁 <b>O'YIN TUGADI!</b><br>Obro'yingiz 0% ga tushdi.<br>Yakuniy ball: <b>${score}</b></div>
-                <button class="btn" onclick="restartGame()">🔄 Qaytadan boshlash</button>
-           
-;
-            return;
-        }
+    function nextPatient() {
+        if (rep <= 0) {
+            document.getElementById("game-area").innerHTML = 
+                <div class="result-box error">🏁 <b>O'YIN TUGADI!</b><br>Obro'yingiz 0% ga tushdi.<br>Yakuniy ball: <b>${score}</b></div>
+                <button class="btn" onclick="restartGame()">🔄 Qaytadan boshlash</button>
+            ;
+            return;
+        }
 
-        const patient = BEMORLAR[Math.floor(Math.random() * BEMORLAR.length)];
-        currentDisease = KASALLIKLAR[Math.floor(Math.random() * KASALLIKLAR.length)];
+        const patient = BEMORLAR[Math.floor(Math.random() * BEMORLAR.length)];
+        currentDisease = KASALLIKLAR[Math.floor(Math.random() * KASALLIKLAR.length)];
 
-        let buttonsHtml = "";
-        KASALLIKLAR.forEach((k, index) => {
-            buttonsHtml +=
-<button class="btn" onclick="checkDiagnosis(${index})">${k.nomi}</button>
-;
-        });
+        let buttonsHtml = "";
+        KASALLIKLAR.forEach((k, index) => {
+            buttonsHtml += <button class="btn" onclick="checkDiagnosis(${index})">${k.nomi}</button>;
+        });
 
-        document.getElementById("game-area").innerHTML =
-            <div class="patient-title">🚪 Bemor: ${patient}</div>
-            <div class="symptoms">📋 <b>Shikoyatlari:</b><br>${currentDisease.alomatlar}</div>
-            <p><b>🔍 Qanday tashxis qo'yasiz?</b></p>
-            ${buttonsHtml}
-       
-;
-    }
+        document.getElementById("game-area").innerHTML = 
+            <div class="patient-title">🚪 Bemor: ${patient}</div>
+            <div class="symptoms">📋 <b>Shikoyatlari:</b><br>${currentDisease.alomatlar}</div>
+            <p><b>🔍 Qanday tashxis qo'yasiz?</b></p>
+            ${buttonsHtml}
+        ;
+    }
 
-    function checkDiagnosis(index) {
-        const chosen = KASALLIKLAR[index];
-        let statusHtml = "";
+    function checkDiagnosis(index) {
+        const chosen = KASALLIKLAR[index];
+        let statusHtml = "";
 
-        if (chosen.nomi === currentDisease.nomi) {
-            score += 10;
-            statusHtml =
-<div class="result-box success">✅ <b>Tashxis TO'G'RI!</b> (+10 ball)</div>
-;
-        } else {
-            rep = Math.max(0, rep - 20);
-            statusHtml =
-<div class="result-box error">❌ <b>XATO!</b> Aslida bemorda <b>${currentDisease.nomi}</b> edi (-20% obro').</div>
-;
-        }
-        updateStats();
+        if (chosen.nomi === currentDisease.nomi) {
+            score += 10;
+            statusHtml = <div class="result-box success">✅ <b>Tashxis TO'G'RI!</b> (+10 ball)</div>;
+        } else {
+            rep = Math.max(0, rep - 20);
+            statusHtml = <div class="result-box error">❌ <b>XATO!</b> Aslida bemorda <b>${currentDisease.nomi}</b> edi (-20% obro').</div>;
+        }
+        updateStats();
 
-        if (rep <= 0) {
-            nextPatient();
-            return;
-        }
+        if (rep <= 0) {
+            nextPatient();
+            return;
+        }
 
-        let medButtons = "";
-        currentDisease.dorilar.forEach((dori, i) => {
-            medButtons +=
-<button class="btn" onclick="checkMedicine(${i})">💊 ${dori}</button>
-;
-        });
+        let medButtons = "";
+        currentDisease.dorilar.forEach((dori, i) => {
+            medButtons += <button class="btn" onclick="checkMedicine(${i})">💊 ${dori}</button>;
+        });
 
-        document.getElementById("game-area").innerHTML =
-            ${statusHtml}
-            <p><b>Endi to'g'ri muolaja (dori) tanlang:</b></p>
-            ${medButtons}
-       
-;
-    }
+        document.getElementById("game-area").innerHTML = 
+            ${statusHtml}
+            <p><b>Endi to'g'ri muolaja (dori) tanlang:</b></p>
+            ${medButtons}
+        ;
+    }
 
-    function checkMedicine(index) {
-        const chosenMed = currentDisease.dorilar[index];
-        let resultHtml = "";
+    function checkMedicine(index) {
+        const chosenMed = currentDisease.dorilar[index];
+        let resultHtml = "";
 
-        if (chosenMed === currentDisease.togri_dori) {
-            score += 15;
-            rep = Math.min(100, rep + 5);
-            resultHtml =
-<div class="result-box success">🎉 <b>Ajoyib! Bemor tuzalib ketdi!</b> (+15 ball, +5% obro')</div>
-;
-        } else {
-            rep = Math.max(0, rep - 25);
-            resultHtml =
-<div class="result-box error">⚠️ <b>Noto'g'ri dori!</b> (-25% obro')<br><small>ℹ️ ${currentDisease.izoh}</small></div>
-;
-        }
-        updateStats();
+        if (chosenMed === currentDisease.togri_dori) {
+            score += 15;
+            rep = Math.min(100, rep + 5);
+            resultHtml = <div class="result-box success">🎉 <b>Ajoyib! Bemor tuzalib ketdi!</b> (+15 ball, +5% obro')</div>;
+        } else {
+            rep = Math.max(0, rep - 25);
+            resultHtml = <div class="result-box error">⚠️ <b>Noto'g'ri dori!</b> (-25% obro')<br><small>ℹ️ ${currentDisease.izoh}</small></div>;
+        }
+        updateStats();
 
-        document.getElementById("game-area").innerHTML =
-            ${resultHtml}
-            <button class="btn" onclick="nextPatient()">➡️ Keyingi bemor</button>
-       
-;
-    }
+        document.getElementById("game-area").innerHTML = 
+            ${resultHtml}
+            <button class="btn" onclick="nextPatient()">➡️ Keyingi bemor</button>
+        ;
+    }
 
-    function restartGame() {
-        score = 0;
-        rep = 100;
-        updateStats();
-        nextPatient();
-    }
+    function restartGame() {
+        score = 0;
+        rep = 100;
+        updateStats();
+        nextPatient();
+    }
 
-    nextPatient();
+    nextPatient();
 </script>
 
 </body>
